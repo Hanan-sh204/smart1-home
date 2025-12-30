@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body id="body" class="bg-slate-100 min-h-screen flex justify-center p-6">
+    <div class="w-full max-w-xl">
+      <header class="flex items-center gap-3 mb-8">
+        <a onclick="history.back()" class="cursor-pointer">
+          <i
+            id="backIcon"
+            class="ri-arrow-left-line text-2xl text-slate-700"
+          ></i>
+        </a>
+        <h2
+          id="title"
+          data-key="doors"
+          class="text-2xl font-semibold text-slate-800"
+        >
+          Doors
+        </h2>
+      </header>
+
+      <div class="flex flex-col gap-5">
+        <!-- Kitchen -->
+        <div
+          class="door-card bg-white shadow-md rounded-2xl p-5 flex items-center justify-between"
+          data-door="kitchen"
+        >
+          <h3
+            class="room text-lg font-medium text-slate-700"
+            data-key="kitchen"
+          >
+            Kitchen
+          </h3>
+          <span class="status font-semibold"></span>
+
+          <div class="flex gap-3">
+            <div
+              class="door-icon w-10 h-10 bg-blue-50 rounded-xl relative"
+            ></div>
+            <div
+              class="lock-icon w-10 h-10 rounded-xl flex items-center justify-center text-xl cursor-pointer"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Living -->
+        <div
+          class="door-card bg-white shadow-md rounded-2xl p-5 flex items-center justify-between"
+          data-door="living"
+        >
+          <h3 class="room text-lg font-medium text-slate-700" data-key="living">
+            Living Room
+          </h3>
+          <span class="status font-semibold"></span>
+
+          <div class="flex gap-3">
+            <div
+              class="door-icon w-10 h-10 bg-blue-50 rounded-xl relative"
+            ></div>
+            <div
+              class="lock-icon w-10 h-10 rounded-xl flex items-center justify-center text-xl cursor-pointer"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Bedroom -->
+        <div
+          class="door-card bg-white shadow-md rounded-2xl p-5 flex items-center justify-between"
+          data-door="bedroom"
+        >
+          <h3
+            class="room text-lg font-medium text-slate-700"
+            data-key="bedroom"
+          >
+            Bedroom
+          </h3>
+          <span class="status font-semibold"></span>
+
+          <div class="flex gap-3">
+            <div
+              class="door-icon w-10 h-10 bg-blue-50 rounded-xl relative"
+            ></div>
+            <div
+              class="lock-icon w-10 h-10 rounded-xl flex items-center justify-center text-xl cursor-pointer"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Bathroom -->
+        <div
+          class="door-card bg-white shadow-md rounded-2xl p-5 flex items-center justify-between"
+          data-door="bathroom"
+        >
+          <h3
+            class="room text-lg font-medium text-slate-700"
+            data-key="bathroom"
+          >
+            Bathroom
+          </h3>
+          <span class="status font-semibold"></span>
+
+          <div class="flex gap-3">
+            <div
+              class="door-icon w-10 h-10 bg-blue-50 rounded-xl relative"
+            ></div>
+            <div
+              class="lock-icon w-10 h-10 rounded-xl flex items-center justify-center text-xl cursor-pointer"
+            ></div>
+          </div>
+        </div>
+
+        <button
+          id="closeAll"
+          data-key="closeAll"
+          class="mt-6 w-full bg-red-500 text-white py-3 rounded-xl font-semibold"
+        >
+          Close All Doors
+        </button>
+      </div>
+    </div>
+
+    <script>
+      /* DARK MODE */
+      if (localStorage.getItem("setting_dark") === "on") {
+        body.className = "bg-[#0f172a] min-h-screen flex justify-center p-6";
+
+        document.querySelectorAll(".door-card").forEach((c) => {
+          c.classList.replace("bg-white", "bg-[#1e293b]");
+        });
+
+        document.querySelectorAll(".room").forEach((t) => {
+          t.classList.replace("text-slate-700", "text-slate-200");
+        });
+
+        title.classList.replace("text-slate-800", "text-slate-100");
+        backIcon.classList.replace("text-slate-700", "text-slate-300");
+      }
+
+      /* LANGUAGE */
+      const dict = {
+        en: {
+          doors: "Doors",
+          kitchen: "Kitchen",
+          living: "Living Room",
+          bedroom: "Bedroom",
+          bathroom: "Bathroom",
+          open: "Open >",
+          closed: "Closed >",
+          closeAll: "Close All Doors",
+        },
+        ar: {
+          doors: "الأبواب",
+          kitchen: "المطبخ",
+          living: "غرفة الجلوس",
+          bedroom: "غرفة النوم",
+          bathroom: "الحمام",
+          open: "مفتوح >",
+          closed: "مغلق >",
+          closeAll: "إغلاق جميع الأبواب",
+        },
+      };
+
+      const lang = localStorage.getItem("setting_lang") || "en";
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-key]").forEach((el) => {
+        el.textContent = dict[lang][el.dataset.key];
+      });
+
+      /* ORIGINAL LOGIC */
+      document.querySelectorAll(".door-card").forEach((card) => {
+        const doorId = card.dataset.door;
+        const statusText = card.querySelector(".status");
+        const lockIcon = card.querySelector(".lock-icon");
+        const doorIcon = card.querySelector(".door-icon");
+
+        function setOpen() {
+          statusText.textContent = dict[lang].open;
+          statusText.className = "status text-green-600 font-semibold";
+
+          lockIcon.innerHTML = '<i class="ri-lock-unlock-line"></i>';
+          lockIcon.className =
+            "lock-icon w-10 h-10 bg-blue-50 text-sky-500 rounded-xl flex items-center justify-center text-xl cursor-pointer";
+
+          doorIcon.innerHTML = `
+            <span class="absolute inset-0 flex items-center justify-center text-sky-500 text-xl">
+              <i class="ri-door-open-line"></i>
+            </span>`;
+
+          localStorage.setItem("door_" + doorId, "open");
+        }
+
+        function setClosed() {
+          statusText.textContent = dict[lang].closed;
+          statusText.className = "status text-red-500 font-semibold";
+
+          lockIcon.innerHTML = '<i class="ri-lock-line"></i>';
+          lockIcon.className =
+            "lock-icon w-10 h-10 bg-red-100 text-red-500 rounded-xl flex items-center justify-center text-xl cursor-pointer";
+
+          doorIcon.innerHTML = `
+            <span class="absolute inset-0 flex items-center justify-center text-red-500 text-xl">
+              <i class="ri-door-closed-line"></i>
+            </span>`;
+
+          localStorage.setItem("door_" + doorId, "closed");
+        }
+
+        localStorage.getItem("door_" + doorId) === "closed"
+          ? setClosed()
+          : setOpen();
+
+        lockIcon.addEventListener("click", () => {
+          localStorage.getItem("door_" + doorId) === "open"
+            ? setClosed()
+            : setOpen();
+        });
+      });
+
+      closeAll.onclick = () => {
+        document.querySelectorAll(".door-card").forEach((card) => {
+          localStorage.setItem("door_" + card.dataset.door, "closed");
+        });
+        location.reload();
+      };
+    </script>
+  </body>
+</html>

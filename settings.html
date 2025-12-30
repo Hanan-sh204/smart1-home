@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-300">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Home Settings</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      .password-card:hover,
+      .about-card:hover {
+        filter: brightness(1.05);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        background-color: #f9fafb;
+      }
+
+      .dark .password-card:hover,
+      .dark .about-card:hover {
+        background-color: #1f2937;
+      }
+    </style>
+  </head>
+
+  <body
+    id="page"
+    class="bg-slate-100 min-h-screen flex justify-center p-6 transition-colors duration-300"
+  >
+    <div class="w-full max-w-xl">
+      <!-- Header -->
+      <header class="flex items-center gap-3 mb-8">
+        <a onclick="history.back()" class="cursor-pointer">
+          <i
+            id="backIcon"
+            class="ri-arrow-left-line text-2xl text-slate-700 transition-colors"
+          ></i>
+        </a>
+        <h2
+          id="title"
+          data-key="title"
+          class="text-2xl font-semibold text-slate-800 transition-colors"
+        >
+          Settings
+        </h2>
+      </header>
+
+      <div class="flex flex-col gap-5">
+        <!-- Language -->
+        <div
+          class="card bg-white border border-slate-200 shadow-md rounded-2xl p-5 flex justify-between items-center"
+        >
+          <div>
+            <h3
+              class="card-title text-lg font-medium text-slate-700"
+              data-key="lang"
+            >
+              Language
+            </h3>
+            <p class="card-sub text-sm text-slate-500" data-key="lang_sub">
+              Interface language
+            </p>
+          </div>
+
+          <div class="flex gap-2">
+            <button
+              id="enBtn"
+              class="px-3 py-1 rounded-lg bg-sky-500 text-white text-sm"
+            >
+              EN
+            </button>
+            <button
+              id="arBtn"
+              class="px-3 py-1 rounded-lg bg-slate-200 text-sm"
+            >
+              AR
+            </button>
+          </div>
+        </div>
+
+        <!-- Dark Mode -->
+        <div
+          class="setting-card card bg-white border border-slate-200 shadow-md rounded-2xl p-5 flex justify-between items-center transition-colors"
+          data-setting="dark"
+        >
+          <div>
+            <h3
+              class="card-title text-lg font-medium text-slate-700"
+              data-key="dark"
+            >
+              Dark Mode
+            </h3>
+            <p class="card-sub text-sm text-slate-500" data-key="dark_sub">
+              Comfortable night theme
+            </p>
+          </div>
+          <div class="toggle"></div>
+        </div>
+
+        <!-- Password Settings -->
+        <a
+          href="password_settings.html"
+          class="password-card card bg-white border border-slate-200 shadow-md rounded-2xl p-5 flex justify-between items-center transition-colors"
+        >
+          <div>
+            <h3
+              class="card-title text-lg font-medium text-slate-700"
+              data-key="password"
+            >
+              Password Settings
+            </h3>
+            <p class="card-sub text-sm text-slate-500" data-key="password_sub">
+              Manage your password
+            </p>
+          </div>
+          <i class="ri-arrow-right-line text-xl text-slate-400"></i>
+        </a>
+
+        <!-- WiFi -->
+        <div
+          class="setting-card card bg-white border border-slate-200 shadow-md rounded-2xl p-5 flex justify-between items-center transition-colors"
+          data-setting="wifi"
+        >
+          <div>
+            <h3
+              class="card-title text-lg font-medium text-slate-700"
+              data-key="wifi"
+            >
+              WiFi Connection
+            </h3>
+            <p class="card-sub text-sm text-slate-500" data-key="wifi_sub">
+              Smart devices network
+            </p>
+          </div>
+          <div class="toggle"></div>
+        </div>
+
+        <!-- Security -->
+        <div
+          class="setting-card card bg-white border border-slate-200 shadow-md rounded-2xl p-5 flex justify-between items-center transition-colors"
+          data-setting="security"
+        >
+          <div>
+            <h3
+              class="card-title text-lg font-medium text-slate-700"
+              data-key="sec"
+            >
+              Security System
+            </h3>
+            <p class="card-sub text-sm text-slate-500" data-key="sec_sub">
+              Cameras & alarms
+            </p>
+          </div>
+          <div class="toggle"></div>
+        </div>
+
+        <!-- About Us -->
+        <div
+          class="about-card card bg-white border border-slate-200 shadow-md rounded-2xl p-5 flex flex-col gap-3 transition-colors"
+        >
+          <h3
+            class="card-title text-lg font-medium text-slate-700"
+            data-key="about_title"
+          >
+            About Us
+          </h3>
+          <p class="card-sub text-sm text-slate-500" data-key="about_desc">
+            A smart home system that simplifies your life by automating devices,
+            enhancing security, and making daily tasks easier.
+          </p>
+          <div class="flex flex-col gap-1 mt-2">
+            <a
+              href="https://wa.me/1234567890"
+              target="_blank"
+              class="flex items-center gap-2 text-green-500 hover:underline"
+            >
+              <i class="ri-whatsapp-line text-lg"></i>
+              <span data-key="whatsapp">+123 456 7890</span>
+            </a>
+            <a
+              href="https://facebook.com/SmartHome"
+              target="_blank"
+              class="flex items-center gap-2 text-blue-600 hover:underline"
+            >
+              <i class="ri-facebook-line text-lg"></i>
+              <span data-key="facebook">Smart Home</span>
+            </a>
+            <a
+              href="https://instagram.com/SmartHome"
+              target="_blank"
+              class="flex items-center gap-2 text-pink-500 hover:underline"
+            >
+              <i class="ri-instagram-line text-lg"></i>
+              <span data-key="instagram">Smart Home</span>
+            </a>
+          </div>
+        </div>
+
+        <button
+          id="reset"
+          class="mt-6 w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-xl text-base font-semibold shadow transition"
+          data-key="reset"
+        >
+          Reset All Settings
+        </button>
+      </div>
+    </div>
+
+    <script>
+      /* ===== DARK MODE ===== */
+      const page = document.getElementById("page");
+      const title = document.getElementById("title");
+      const backIcon = document.getElementById("backIcon");
+      const cards = document.querySelectorAll(".card");
+      const titles = document.querySelectorAll(".card-title");
+      const subs = document.querySelectorAll(".card-sub");
+
+      function enableDark() {
+        page.className =
+          "bg-[#0f172a] min-h-screen flex justify-center p-6 transition-colors duration-300";
+        title.className =
+          "text-2xl font-semibold text-slate-100 transition-colors";
+        backIcon.className =
+          "ri-arrow-left-line text-2xl text-slate-300 transition-colors";
+
+        cards.forEach((c) => {
+          c.classList.remove("bg-white", "border-slate-200");
+          c.classList.add("bg-[#1e293b]", "border", "border-slate-700");
+        });
+
+        titles.forEach((t) =>
+          t.classList.replace("text-slate-700", "text-slate-100")
+        );
+        subs.forEach((s) =>
+          s.classList.replace("text-slate-500", "text-slate-400")
+        );
+      }
+
+      function disableDark() {
+        page.className =
+          "bg-slate-100 min-h-screen flex justify-center p-6 transition-colors duration-300";
+        title.className =
+          "text-2xl font-semibold text-slate-800 transition-colors";
+        backIcon.className =
+          "ri-arrow-left-line text-2xl text-slate-700 transition-colors";
+
+        cards.forEach((c) => {
+          c.classList.add("bg-white", "border-slate-200");
+          c.classList.remove("bg-[#1e293b]", "border-slate-700");
+        });
+
+        titles.forEach((t) =>
+          t.classList.replace("text-slate-100", "text-slate-700")
+        );
+        subs.forEach((s) =>
+          s.classList.replace("text-slate-400", "text-slate-500")
+        );
+      }
+
+      document.querySelectorAll(".setting-card").forEach((card) => {
+        const key = card.dataset.setting;
+        const toggle = card.querySelector(".toggle");
+
+        function on() {
+          toggle.innerHTML = '<i class="ri-toggle-fill"></i>';
+          toggle.className = "toggle text-4xl text-sky-400 cursor-pointer";
+          localStorage.setItem("setting_" + key, "on");
+          if (key === "dark") enableDark();
+        }
+
+        function off() {
+          toggle.innerHTML = '<i class="ri-toggle-line"></i>';
+          toggle.className = "toggle text-4xl text-slate-400 cursor-pointer";
+          localStorage.setItem("setting_" + key, "off");
+          if (key === "dark") disableDark();
+        }
+
+        localStorage.getItem("setting_" + key) === "on" ? on() : off();
+        toggle.onclick = () =>
+          localStorage.getItem("setting_" + key) === "on" ? off() : on();
+      });
+
+      /* LANGUAGE */
+      const dict = {
+        en: {
+          title: "Settings",
+          wifi: "WiFi Connection",
+          wifi_sub: "Smart devices network",
+
+          dark: "Dark Mode",
+          dark_sub: "Comfortable night theme",
+          sec: "Security System",
+          sec_sub: "Cameras & alarms",
+          lang: "Language",
+          lang_sub: "Interface language",
+          reset: "Reset All Settings",
+          password: "Password Settings",
+          password_sub: "Manage your password",
+
+          about_title: "About Us",
+          about_desc:
+            "A smart home system that simplifies your life by automating devices, enhancing security, and making daily tasks easier.",
+          whatsapp: "+123 456 7890",
+          facebook: "Smart Home",
+          instagram: "Smart Home",
+        },
+        ar: {
+          title: "الإعدادات",
+          wifi: "اتصال الواي فاي",
+          wifi_sub: "شبكة الأجهزة الذكية",
+
+          dark: "الوضع الداكن",
+          dark_sub: "مظهر مريح للعين",
+          sec: "نظام الأمان",
+          sec_sub: "الكاميرات والإنذارات",
+          lang: "اللغة",
+          lang_sub: "لغة الواجهة",
+          reset: "إعادة ضبط الإعدادات",
+          password: "إعداد كلمة المرور",
+          password_sub: "إدارة كلمة المرور",
+
+          about_title: "من نحن",
+          about_desc:
+            "نظام المنزل الذكي يبسط حياتك من خلال أتمتة الأجهزة، وتعزيز الأمان، وتسهيل المهام اليومية.",
+          whatsapp: "+123 456 7890",
+          facebook: "المنزل الذكي",
+          instagram: "المنزل الذكي",
+        },
+      };
+
+      function setLang(lang) {
+        localStorage.setItem("setting_lang", lang);
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll("[data-key]").forEach((el) => {
+          el.innerText = dict[lang][el.dataset.key];
+        });
+      }
+
+      document.getElementById("enBtn").onclick = () => setLang("en");
+      document.getElementById("arBtn").onclick = () => setLang("ar");
+
+      setLang(localStorage.getItem("setting_lang") || "en");
+    </script>
+  </body>
+</html>

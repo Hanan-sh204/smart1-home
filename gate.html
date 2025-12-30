@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gate Control</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = { darkMode: "class" };
+      if (localStorage.getItem("setting_dark") === "on") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <style>
+      body {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.8s ease;
+      }
+      body.loaded {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .card {
+        transition: all 0.35s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      }
+    </style>
+  </head>
+
+  <body
+    class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-950"
+  >
+    <div
+      class="w-full max-w-lg rounded-2xl p-6 bg-white/80 dark:bg-slate-800/90 backdrop-blur-md shadow-xl"
+    >
+      <header class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <a onclick="history.back()" class="cursor-pointer">
+            <i
+              class="ri-arrow-left-line text-2xl text-slate-700 dark:text-slate-200"
+            ></i>
+          </a>
+          <h1
+            data-key="gate"
+            class="text-2xl font-semibold text-slate-800 dark:text-slate-100"
+          >
+            Gate
+          </h1>
+        </div>
+        <a
+          href="password_settings.html"
+          data-key="password"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
+        >
+          Password Settings
+        </a>
+      </header>
+
+      <section
+        class="card p-5 rounded-xl mb-5 bg-slate-100 dark:bg-slate-700/80"
+      >
+        <h3
+          class="text-2xl font-semibold text-slate-800 dark:text-slate-100"
+          data-key="gateIs"
+        >
+          Gate is:
+        </h3>
+        <p id="gateStatus" class="font-bold text-xl text-red-500">Closed</p>
+      </section>
+
+      <section class="card p-5 rounded-xl bg-slate-100 dark:bg-slate-700/80">
+        <h3
+          data-key="enterPass"
+          class="text-lg font-medium mb-3 text-slate-800 dark:text-slate-100"
+        >
+          Enter Password
+        </h3>
+        <input
+          id="passwordInput"
+          type="password"
+          data-key-ph
+          placeholder="Enter gate password"
+          class="w-full p-3 rounded-lg bg-white dark:bg-slate-800 border mb-4"
+        />
+        <div class="flex gap-3">
+          <button
+            onclick="openGate()"
+            data-key="open"
+            class="w-1/2 py-2 rounded-lg bg-emerald-500/20 text-emerald-600"
+          >
+            Open
+          </button>
+          <button
+            onclick="closeGate()"
+            data-key="close"
+            class="w-1/2 py-2 rounded-lg bg-rose-500/20 text-rose-600"
+          >
+            Close
+          </button>
+        </div>
+      </section>
+
+      <p id="msg" class="text-center mt-4 text-sm font-medium"></p>
+    </div>
+
+    <script>
+      window.addEventListener("load", () =>
+        document.body.classList.add("loaded")
+      );
+
+      const dict = {
+        en: {
+          gate: "Gate",
+          password: "Password Settings",
+          gateIs: "Gate is:",
+          enterPass: "Enter Password",
+          open: "Open",
+          close: "Close",
+          ph: "Enter gate password",
+          opened: "Gate opened ✔",
+          closed: "Gate closed ✔",
+          wrong: "Incorrect password ❌",
+        },
+        ar: {
+          gate: "البوابة",
+          password: "إعدادات كلمة المرور",
+          gateIs: "حالة البوابة:",
+          enterPass: "أدخل كلمة المرور",
+          open: "فتح",
+          close: "اغلاق",
+          ph: "أدخل كلمة مرور البوابة",
+          opened: "تم فتح البوابة ✔",
+          closed: "تم إغلاق البوابة ✔",
+          wrong: "كلمة المرور خاطئة ❌",
+        },
+      };
+
+      const lang = localStorage.getItem("setting_lang") || "en";
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document
+        .querySelectorAll("[data-key]")
+        .forEach((e) => (e.textContent = dict[lang][e.dataset.key]));
+      document.querySelector("[data-key-ph]").placeholder = dict[lang].ph;
+
+      if (!localStorage.getItem("gatePass"))
+        localStorage.setItem("gatePass", "1234");
+
+      function openGate() {
+        const pass = passwordInput.value;
+        const msg = document.getElementById("msg");
+        if (pass !== localStorage.getItem("gatePass")) {
+          msg.textContent = dict[lang].wrong;
+          msg.className = "text-center mt-4 text-sm font-medium text-rose-500";
+          return;
+        }
+        msg.textContent = dict[lang].opened;
+        msg.className = "text-center mt-4 text-sm font-medium text-emerald-500";
+        gateStatus.textContent = dict[lang].open;
+        gateStatus.className = "font-bold text-xl text-emerald-500";
+      }
+
+      function closeGate() {
+        msg.textContent = dict[lang].closed;
+        msg.className = "text-center mt-4 text-sm font-medium text-sky-400";
+        gateStatus.textContent = dict[lang].close;
+        gateStatus.className = "font-bold text-xl text-rose-500";
+      }
+    </script>
+  </body>
+</html>

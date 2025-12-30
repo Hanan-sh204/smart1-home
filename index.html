@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Home Control Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      body {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 1s ease;
+      }
+      body.loaded {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .icon-glow svg {
+        transition: all 0.4s ease;
+        filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.05));
+      }
+      .icon-glow:hover svg {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 14px rgba(0, 150, 255, 0.25));
+      }
+
+      .smart-card {
+        transition: all 0.35s ease;
+      }
+      .smart-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      }
+      .card {
+        min-height: 130px;
+      }
+
+      .soft-btn {
+        transition: background-color 0.25s ease;
+      }
+    </style>
+  </head>
+
+  <body
+    id="page"
+    class="min-h-screen flex items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 p-6"
+  >
+    <div
+      id="panel"
+      class="w-full max-w-5xl bg-white/70 backdrop-blur-md rounded-2xl shadow-lg p-6"
+    >
+      <header class="flex items-center justify-between mb-6">
+        <div>
+          <h1
+            id="title"
+            data-key="home"
+            class="text-2xl font-semibold text-slate-800"
+          >
+            My Home
+          </h1>
+          <p id="subtitle" data-key="subtitle" class="text-sm text-slate-500">
+            Control panel
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href="notification.html"
+            data-key="notif"
+            class="soft-btn px-3 py-2 text-sm rounded-full border border-slate-200 bg-white text-slate-700"
+          >
+            Notification
+          </a>
+          <a
+            href="settings.html"
+            data-key="settings"
+            class="soft-btn px-3 py-2 text-sm rounded-full border border-slate-200 bg-white text-slate-700"
+          >
+            Settings
+          </a>
+        </div>
+      </header>
+
+      <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Gate -->
+        <a href="gate.html" class="block">
+          <section
+            class="card smart-card rounded-xl p-5 bg-gradient-to-b from-white to-slate-50 shadow-inner border border-slate-100"
+          >
+            <div class="flex items-center gap-3">
+              <div class="p-3 rounded-lg bg-sky-50/60 icon-glow">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3"
+                    y="7"
+                    width="18"
+                    height="10"
+                    rx="1"
+                    stroke="#0EA5E9"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M7 7v10M17 7v10"
+                    stroke="#0EA5E9"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="12" cy="12" r="1" fill="#0EA5E9" />
+                </svg>
+              </div>
+              <h3
+                data-key="gate"
+                class="card-title text-lg font-medium text-slate-800"
+              >
+                Gate
+              </h3>
+            </div>
+            <div data-key="locked" class="mt-4 text-sm text-blue-600">
+              Locked
+            </div>
+          </section>
+        </a>
+
+        <!-- Doors -->
+        <a href="doors.html" class="block">
+          <section
+            class="card smart-card rounded-xl p-5 bg-gradient-to-b from-white to-slate-50 shadow-inner border border-slate-100"
+          >
+            <div class="flex items-center gap-3">
+              <div class="p-3 rounded-lg bg-violet-50/60 icon-glow">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="6"
+                    y="3"
+                    width="12"
+                    height="18"
+                    rx="1"
+                    stroke="#7C3AED"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="10" cy="12" r="0.8" fill="#7C3AED" />
+                </svg>
+              </div>
+              <h3
+                data-key="doors"
+                class="card-title text-lg font-medium text-slate-800"
+              >
+                Doors
+              </h3>
+            </div>
+            <div
+              id="doorsLockedCounter"
+              class="mt-4 text-sm font-medium text-rose-600"
+            >
+              0/4 Locked
+            </div>
+          </section>
+        </a>
+
+        <!-- Windows -->
+        <a href="windows.html" class="block">
+          <section
+            class="card smart-card rounded-xl p-5 bg-gradient-to-b from-white to-slate-50 shadow-inner border border-slate-100"
+          >
+            <div class="flex items-center gap-3">
+              <div class="p-3 rounded-lg bg-cyan-50/60 icon-glow">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="4"
+                    y="4"
+                    width="16"
+                    height="16"
+                    rx="1"
+                    stroke="#0891B2"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M12 4v16M4 12h16"
+                    stroke="#0891B2"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              </div>
+              <h3
+                data-key="windows"
+                class="card-title text-lg font-medium text-slate-800"
+              >
+                Windows
+              </h3>
+            </div>
+            <div
+              id="windowsLockedCounter"
+              class="mt-4 text-sm font-medium text-emerald-500"
+            >
+              0/4 Locked
+            </div>
+          </section>
+        </a>
+
+        <!-- Water -->
+        <a href="water.html" class="block">
+          <section
+            class="card smart-card rounded-xl p-5 bg-gradient-to-b from-white to-slate-50 shadow-inner border border-slate-100"
+          >
+            <div class="flex items-center gap-3">
+              <div class="p-3 rounded-lg bg-emerald-50/60 icon-glow">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="5"
+                    y="4"
+                    width="14"
+                    height="16"
+                    rx="2"
+                    stroke="#059669"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M5 14h14M5 10h14"
+                    stroke="#059669"
+                    stroke-width="1.2"
+                    stroke-dasharray="3 3"
+                  />
+                </svg>
+              </div>
+              <h3
+                data-key="water"
+                class="card-title text-lg font-medium text-slate-800"
+              >
+                Water Level
+              </h3>
+            </div>
+          </section>
+        </a>
+      </main>
+    </div>
+
+    <script>
+      const savedLang = localStorage.getItem("setting_lang") || "en";
+      document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
+
+      window.addEventListener("load", () => {
+        document.body.classList.add("loaded");
+      });
+
+      /* DARK MODE */
+      if (localStorage.getItem("setting_dark") === "on") {
+        document.body.className =
+          "min-h-screen flex items-center justify-center p-6 bg-[#0f172a]";
+        document.body.classList.remove(
+          "bg-gradient-to-b",
+          "from-slate-50",
+          "to-slate-100"
+        );
+        document.body.classList.add("bg-[#0f172a]");
+
+        const panel = document.getElementById("panel");
+        panel.classList.remove("bg-white/70");
+        panel.classList.add("bg-[#1e293b]");
+
+        document.getElementById("panel").className =
+          "w-full max-w-5xl bg-[#1e293b] rounded-2xl shadow-xl p-6";
+
+        document.querySelectorAll(".card").forEach((c) => {
+          c.classList.remove("from-white", "to-slate-50", "border-slate-100");
+          c.classList.add("bg-[#1e293b]", "border-slate-700");
+        });
+
+        document.querySelectorAll(".card-title").forEach((t) => {
+          t.classList.replace("text-slate-800", "text-slate-100");
+        });
+
+        document
+          .getElementById("title")
+          .classList.replace("text-slate-800", "text-slate-100");
+        document
+          .getElementById("subtitle")
+          .classList.replace("text-slate-500", "text-slate-400");
+      }
+
+      /* LANGUAGE */
+      const dict = {
+        en: {
+          home: "My Home",
+          subtitle: "Control panel",
+          notif: "Notification",
+          settings: "Settings",
+          gate: "Gate",
+          doors: "Doors",
+          windows: "Windows",
+          water: "Water Level",
+          locked: "Locked",
+        },
+        ar: {
+          home: "المنزل",
+          subtitle: "لوحة التحكم",
+          notif: "الإشعارات",
+          settings: "الإعدادات",
+          gate: "البوابة",
+          doors: "الأبواب",
+          windows: "النوافذ",
+          water: "مستوى المياه",
+          locked: "مغلق",
+        },
+      };
+
+      const lang = localStorage.getItem("setting_lang") || "en";
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-key]").forEach((el) => {
+        el.innerText = dict[lang][el.dataset.key];
+      });
+
+      /* Counters */
+      const doorIds = ["kitchen", "living", "bedroom", "bathroom"];
+      let closed = 0;
+      doorIds.forEach((id) => {
+        if ((localStorage.getItem("door_" + id) || "closed") === "closed") {
+          closed++;
+        }
+      });
+      document.getElementById("doorsLockedCounter").textContent =
+        closed + "/4 " + dict[lang].locked;
+
+      const windowIds = ["kitchen", "living", "bedroom", "bathroom"];
+      let wClosed = 0;
+      windowIds.forEach((id) => {
+        if (localStorage.getItem("window_" + id) === "closed") wClosed++;
+      });
+      document.getElementById("windowsLockedCounter").textContent =
+        wClosed + "/4 " + dict[lang].locked;
+    </script>
+  </body>
+</html>

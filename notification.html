@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = { darkMode: "class" };
+
+      if (localStorage.getItem("setting_dark") === "on") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+
+  <body
+    class="min-h-screen flex justify-center p-6 bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-950"
+  >
+    <div class="w-full max-w-xl">
+      <!-- Header -->
+      <header class="flex items-center gap-3 mb-8">
+        <a onclick="history.back()" class="cursor-pointer">
+          <i
+            class="ri-arrow-left-line text-2xl text-slate-700 dark:text-slate-200"
+          ></i>
+        </a>
+        <h2
+          id="title"
+          class="text-2xl font-semibold text-slate-800 dark:text-slate-100"
+        >
+          Notifications
+        </h2>
+      </header>
+
+      <div class="flex flex-col gap-4">
+        <!-- Notification 1 -->
+        <div
+          class="p-4 rounded-xl flex items-center gap-4 bg-white dark:bg-slate-800 shadow"
+        >
+          <div
+            class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-500/30 flex items-center justify-center"
+          >
+            <i class="ri-door-lock-line text-emerald-600"></i>
+          </div>
+          <div>
+            <p id="n1" class="font-medium text-slate-800 dark:text-slate-100">
+              All doors are locked
+            </p>
+            <span id="t1" class="text-sm text-slate-500 dark:text-slate-400">
+              Just now
+            </span>
+          </div>
+        </div>
+
+        <!-- Notification 2 -->
+        <div
+          class="p-4 rounded-xl flex items-center gap-4 bg-white dark:bg-slate-800 shadow"
+        >
+          <div
+            class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-500/30 flex items-center justify-center"
+          >
+            <i class="ri-water-flash-line text-rose-500"></i>
+          </div>
+          <div>
+            <p id="n2" class="font-medium text-slate-800 dark:text-slate-100">
+              Water level is low
+            </p>
+            <span id="t2" class="text-sm text-slate-500 dark:text-slate-400">
+              10 minutes ago
+            </span>
+          </div>
+        </div>
+
+        <!-- Notification 3 -->
+        <div
+          class="p-4 rounded-xl flex items-center gap-4 bg-white dark:bg-slate-800 shadow"
+        >
+          <div
+            class="w-10 h-10 rounded-full bg-sky-100 dark:bg-sky-500/30 flex items-center justify-center"
+          >
+            <i class="ri-shield-check-line text-sky-500"></i>
+          </div>
+          <div>
+            <p id="n3" class="font-medium text-slate-800 dark:text-slate-100">
+              Security system active
+            </p>
+            <span id="t3" class="text-sm text-slate-500 dark:text-slate-400">
+              Today
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* Language Support */
+      const lang = localStorage.getItem("setting_lang");
+
+      if (lang === "ar") {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+
+        document.getElementById("title").textContent = "الإشعارات";
+
+        document.getElementById("n1").textContent = "جميع الأبواب مغلقة";
+        document.getElementById("t1").textContent = "الآن";
+
+        document.getElementById("n2").textContent = "مستوى المياه منخفض";
+        document.getElementById("t2").textContent = "منذ 10 دقائق";
+
+        document.getElementById("n3").textContent = "نظام الأمان مفعل";
+        document.getElementById("t3").textContent = "اليوم";
+      }
+    </script>
+  </body>
+</html>
